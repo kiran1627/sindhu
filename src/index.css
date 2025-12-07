@@ -1,0 +1,1154 @@
+/* ========== RESET & ROOT ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #fdf9f3;
+  --primary: #c79a63;
+  --primary-dark: #a2783b;
+  --text: #222;
+  --accent: #f5d3c6;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: radial-gradient(circle at top, #fffaf0 0, #fdf9f3 40%, #f7eee3 100%);
+  color: var(--text);
+}
+
+/* ========== APP LAYOUT ========== */
+.app-layout {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1;
+  padding: 4rem 1rem 5rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* ========== GENERIC SECTIONS ========== */
+.section {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+  color: var(--primary-dark);
+}
+
+.section-subtitle {
+  font-size: 0.9rem;
+  color: #666;
+  max-width: 520px;
+  margin: 0 auto 1.2rem;
+}
+
+/* ========== BLESSINGS PAGE ========== */
+.blessings-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .blessings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.blessing-card {
+  padding: 1rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.06);
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.blessing-tag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary-dark);
+}
+
+/* REAL FULL SCREEN FIX */
+:root {
+  --vh: 1vh;
+}
+
+.gallery-root {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  /* Fallback */
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* FULLSCREEN container */
+.gallery-fullscreen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  /* Fallback */
+  height: 100dvh;
+  overflow: hidden;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+  /* Deep textured background */
+}
+
+/* Floating Elements Layer */
+.gallery-floating-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gallery-floater {
+  position: absolute;
+  bottom: -50px;
+  /* Start below screen */
+  font-size: 1.5rem;
+  opacity: 0.6;
+  animation: floatUp 15s linear infinite;
+  text-shadow: 0 0 10px rgba(255, 105, 135, 0.6);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.7;
+  }
+
+  90% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(-110vh) rotate(360deg) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Image wrapper - Top 70% */
+.gallery-photo-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1;
+}
+
+/* Fullscreen photo */
+.gallery-photo {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Overlay text - Bottom 30% */
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1rem;
+  z-index: 2;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 20%, transparent 100%);
+  color: white;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.gallery-verse {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.gallery-note {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* Navigation dots */
+.gallery-dots {
+  position: absolute;
+  bottom: 15%;
+  /* Adjusted for new layout */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+
+.gallery-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.gallery-dot.active {
+  width: 22px;
+  border-radius: 12px;
+  background: white;
+}
+
+/* Next button at bottom */
+.gallery-next {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+/* MUSIC FIX */
+#gallery-audio-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+
+/* ========== PRAYER PAGE ========== */
+.prayer-card {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.1rem 1rem;
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ========== SURPRISE PAGE ========== */
+.gift-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gift-box {
+  width: 180px;
+  height: 180px;
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, #c79a63, #f5d3c6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  cursor: pointer;
+  box-shadow: 0 20px 38px rgba(0, 0, 0, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gift-box:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 26px 48px rgba(0, 0, 0, 0.22);
+}
+
+.surprise-card {
+  padding: 1rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.95);
+  max-width: 640px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* ========== NEXT BUTTON (ALL PAGES) ========== */
+.next-button {
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: white;
+  font-size: 0.9rem;
+  border: none;
+  box-shadow: 0px 8px 18px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+/* ========================================= */
+/*            HOME PAGE (HERO)               */
+/* ========================================= */
+
+/* full-page hero container */
+.home-bg {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  /* EXACT viewport height */
+  overflow: hidden;
+  /* no scroll */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  padding: 1.2rem 0;
+  /* small vertical padding */
+}
+
+/* blurred background using Sindhu image */
+.home-bg::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background-image: url("/sindhu-bg.jpg");
+  background-size: cover;
+  background-position: center 50%;
+  filter: blur(10px) brightness(0.7);
+  transform: scale(1.1);
+  animation: bgZoomPan 28s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+/* light beams + vignette */
+.home-bg::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(circle at top center,
+      rgba(255, 240, 200, 0.4) 0,
+      transparent 55%),
+    radial-gradient(circle at center,
+      transparent 55%,
+      rgba(0, 0, 0, 0.8) 100%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: raysPulse 18s ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+/* dark overlay for text readability */
+.home-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center,
+      rgba(0, 0, 0, 0.35) 0,
+      rgba(0, 0, 0, 0.65) 70%);
+  backdrop-filter: blur(1.5px);
+  z-index: 2;
+}
+
+/* confetti */
+.home-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.confetti {
+  position: absolute;
+  top: -10px;
+  width: 6px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0.9;
+  animation: confettiFall 6s linear infinite;
+}
+
+/* sparkles */
+.home-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 0.75rem;
+  opacity: 0.2;
+  animation: sparkleFloat 6s ease-in-out infinite alternate;
+}
+
+/* main content wrapper */
+.home-content {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 780px;
+  height: 100%;
+  /* fill hero height */
+  padding: 0 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* top / middle / bottom */
+  align-items: center;
+  color: white;
+}
+
+/* top / middle / bottom blocks */
+.home-top,
+.home-middle,
+.home-bottom {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-top {
+  flex: 0 0 auto;
+}
+
+.home-middle {
+  flex: 0 0 auto;
+}
+
+.home-bottom {
+  flex: 0 0 auto;
+}
+
+/* crown + cross + title */
+.home-crown {
+  font-size: 1.6rem;
+  margin-bottom: 0.2rem;
+}
+
+.home-cross {
+  font-size: 2.4rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 0.4rem;
+  text-shadow: 0 0 25px rgba(255, 255, 255, 0.9);
+}
+
+.home-title {
+  font-size: 2.1rem;
+  line-height: 1.25;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.home-title-highlight {
+  background: linear-gradient(120deg, #ffd9a3, #fff5e6);
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 18px rgba(255, 216, 140, 0.85);
+}
+
+.home-tagline {
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+  opacity: 0.95;
+  text-align: center;
+}
+
+.home-dedication {
+  font-size: 0.8rem;
+  margin-bottom: 0.4rem;
+  opacity: 0.9;
+  text-align: center;
+}
+
+.home-dedication span {
+  font-weight: 600;
+  color: #ffd9a3;
+}
+
+/* photo – constrained to fit hero */
+.home-photo-frame {
+  max-width: 320px;
+  width: 80vw;
+  max-height: 38vh;
+  /* KEY: keep photo from taking too much height */
+  border-radius: 1.4rem;
+  overflow: hidden;
+  background: radial-gradient(circle, #000 0%, #111 100%);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+}
+
+.home-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* show full image */
+  display: block;
+}
+
+/* verse reel under image */
+.home-verse-wrapper {
+  margin: 0.3rem auto 0.5rem;
+  padding: 0.6rem 0.8rem;
+  max-width: 640px;
+  border-radius: 14px;
+  border-left: 3px solid rgba(255, 255, 255, 0.8);
+  border-right: 3px solid rgba(255, 255, 255, 0.8);
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0.06));
+  backdrop-filter: blur(6px);
+}
+
+.home-verse-text {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.home-verse-ref {
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  opacity: 0.9;
+}
+
+.home-verse-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.2rem;
+  margin-top: 0.35rem;
+}
+
+.home-verse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.home-verse-dot.active {
+  width: 12px;
+  background: #ffd9a3;
+}
+
+/* subtext + spacing above button */
+.home-subtext {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  opacity: 0.95;
+  text-align: center;
+}
+
+/* make sure button doesn't go out of view */
+.next-button {
+  margin-top: 0.5rem;
+}
+
+/* slightly bigger on larger screens */
+@media (min-width: 900px) {
+  .home-title {
+    font-size: 2.6rem;
+  }
+
+  .home-verse-text {
+    font-size: 0.92rem;
+  }
+}
+
+/* ========== HERO ANIMATIONS (same as before) ========== */
+
+@keyframes bgZoomPan {
+  0% {
+    transform: scale(1.1) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.15) translate3d(-1.2%, -1%, 0);
+  }
+
+  100% {
+    transform: scale(1.1) translate3d(1.2%, 1.2%, 0);
+  }
+}
+
+@keyframes raysPulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+
+  100% {
+    opacity: 0.85;
+    transform: scale(1.01);
+  }
+}
+
+@keyframes sparkleFloat {
+  0% {
+    transform: translateY(0px);
+    opacity: 0.15;
+  }
+
+  100% {
+    transform: translateY(-18px);
+    opacity: 0.4;
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotateZ(0deg);
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(0, 110vh, 0) rotateZ(360deg);
+    opacity: 0;
+  }
+}
+
+/* BEAUTIFUL BLESSINGS PAGE */
+
+.blessings-section {
+  position: relative;
+  padding-top: 1rem;
+  overflow: hidden;
+  /* hide doves/petals edges */
+}
+
+.blessings-subtitle {
+  font-size: 1rem;
+  color: #5a4e3c;
+  margin-bottom: 2rem;
+  max-width: 680px;
+  line-height: 1.5;
+}
+
+/* heaven layer */
+.blessings-heaven {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle at top, rgba(255, 250, 240, 0.9) 0, transparent 55%);
+}
+
+/* ensure cards sit above heaven layer */
+.beautiful-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.blessings-dove {
+  position: absolute;
+  font-size: 1.6rem;
+  opacity: 0.7;
+  animation: doveFloat 14s ease-in-out infinite;
+}
+
+.blessings-dove-1 {
+  top: 8%;
+  left: 8%;
+}
+
+.blessings-dove-2 {
+  top: 18%;
+  right: 10%;
+  animation-delay: 2s;
+}
+
+.blessings-dove-3 {
+  top: 35%;
+  left: 18%;
+  animation-delay: 4s;
+}
+
+.blessings-dove-4 {
+  top: 50%;
+  right: 18%;
+  animation-delay: 6s;
+}
+
+.blessings-petal {
+  position: absolute;
+  font-size: 0.9rem;
+  color: #f5a4c7;
+  opacity: 0.7;
+  animation: petalFall 12s linear infinite;
+}
+
+.blessings-petal-1 {
+  left: 5%;
+  top: -5%;
+  animation-delay: 0s;
+}
+
+.blessings-petal-2 {
+  left: 18%;
+  top: -8%;
+  animation-delay: 1s;
+}
+
+.blessings-petal-3 {
+  left: 32%;
+  top: -10%;
+  animation-delay: 2.5s;
+}
+
+.blessings-petal-4 {
+  left: 46%;
+  top: -7%;
+  animation-delay: 4s;
+}
+
+.blessings-petal-5 {
+  left: 60%;
+  top: -9%;
+  animation-delay: 5.5s;
+}
+
+.blessings-petal-6 {
+  left: 72%;
+  top: -11%;
+  animation-delay: 7s;
+}
+
+.blessings-petal-7 {
+  left: 84%;
+  top: -6%;
+  animation-delay: 8.5s;
+}
+
+.blessings-petal-8 {
+  left: 25%;
+  top: -12%;
+  animation-delay: 3.5s;
+}
+
+.blessings-petal-9 {
+  left: 53%;
+  top: -13%;
+  animation-delay: 6.5s;
+}
+
+.blessings-petal-10 {
+  left: 78%;
+  top: -14%;
+  animation-delay: 9.5s;
+}
+
+.beautiful-grid {
+  gap: 1.6rem;
+}
+
+.beautiful-card {
+  position: relative;
+  padding: 1.4rem;
+  border-radius: 1.4rem;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 250, 240, 0.8));
+  border: 1px solid rgba(255, 221, 150, 0.45);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.08),
+    inset 0 0 18px rgba(255, 215, 160, 0.25);
+  backdrop-filter: blur(5px);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.beautiful-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12),
+    inset 0 0 25px rgba(255, 200, 140, 0.4);
+}
+
+.blessing-icon {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+  text-align: center;
+}
+
+.blessing-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0.3rem 0 0.4rem;
+  color: #a2783b;
+}
+
+.blessing-verse {
+  font-style: italic;
+  margin-bottom: 0.6rem;
+  color: #4d4d4d;
+  line-height: 1.5;
+}
+
+.blessing-note {
+  font-size: 0.9rem;
+  color: #333;
+  line-height: 1.45;
+}
+
+@keyframes doveFloat {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: translate3d(12px, -10px, 0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.6;
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotateZ(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.8;
+  }
+
+  70% {
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translate3d(-15px, 110vh, 0) rotateZ(120deg);
+    opacity: 0;
+  }
+}
+
+/* Invisible container to prevent blur issues */
+#prayer-voice-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+/* Prayer card styling */
+.prayer-card {
+  margin-top: 1.5rem;
+  padding: 1.6rem 1.8rem;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 1rem;
+  line-height: 1.8;
+  text-align: left;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Typewriter effect lines */
+.typewriter .prayer-line {
+  opacity: 0;
+  animation: fadeinLine 0.25s ease-in forwards;
+}
+
+@keyframes fadeinLine {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MAIN ROOT */
+.surprise-root {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  /* Fallback */
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* BACKGROUND IMAGE */
+.surprise-bg {
+  position: absolute;
+  inset: 0;
+  background: url("/sindhu-bg.jpg") center/cover no-repeat;
+  filter: blur(8px) brightness(0.6);
+  transform: scale(1.1);
+  z-index: 0;
+}
+
+/* DARK OVERLAY */
+.surprise-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.4),
+      rgba(0, 0, 0, 0.6));
+  z-index: 1;
+}
+
+/* LIGHT RAYS */
+.surprise-rays {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(255, 255, 200, 0.4), transparent 70%);
+  animation: raysPulse 6s infinite alternate;
+  z-index: 2;
+}
+
+@keyframes raysPulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* FLOATING ELEMENTS (Roses, Hearts) */
+.surprise-petals .petal {
+  position: absolute;
+  top: -10%;
+  font-size: 1.8rem;
+  opacity: 0.8;
+  animation: petalFall linear infinite;
+  text-shadow: 0 0 10px rgba(255, 105, 135, 0.5);
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(0) rotate(0) translateX(0);
+  }
+
+  50% {
+    transform: translateY(60vh) rotate(180deg) translateX(20px);
+  }
+
+  100% {
+    transform: translateY(120vh) rotate(360deg) translateX(-20px);
+  }
+}
+
+/* Update Animations for variation */
+.petal:nth-child(even) {
+  animation-duration: 9s;
+}
+
+.petal:nth-child(odd) {
+  animation-duration: 7s;
+}
+
+/* CONFETTI */
+.confetti-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -10px;
+  width: 10px;
+  height: 20px;
+  opacity: 0.8;
+  animation: confettiFall 4s linear infinite;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+
+/* CONTENT */
+.surprise-content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+/* MAGIC POT */
+.magic-pot-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.magic-pot-container:hover {
+  transform: scale(1.05);
+}
+
+.magic-pot {
+  font-size: 5rem;
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+  animation: potFloat 3s ease-in-out infinite alternate;
+}
+
+@keyframes potFloat {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-15px);
+  }
+}
+
+.pot-glow {
+  width: 120px;
+  height: 20px;
+  background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.6) 0%, transparent 70%);
+  margin-top: -10px;
+  animation: glowPulse 2s infinite alternate;
+}
+
+/* FIREWORKS */
+.firework {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(25);
+    opacity: 0;
+  }
+}
+
+/* FINAL MESSAGE CARD */
+.surprise-message-card {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 2rem;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  max-width: 750px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  animation: fadeUp 1.4s ease;
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.surprise-photo {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+  border: 4px solid #fff5d0;
+  box-shadow: 0 0 25px rgba(255, 230, 150, 0.9);
+}
+
+.surprise-title {
+  font-size: 1.6rem;
+  color: #ffe8c8;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.surprise-message {
+  color: white;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.surprise-verse {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: #fff0c8;
+  font-style: italic;
+}
+
+.surprise-final-line {
+  margin-top: 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+}
